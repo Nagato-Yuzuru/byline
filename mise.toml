@@ -4,8 +4,8 @@ min_version = "2026.12.4"
 go = "1.27.4"
 golangci-lint = "2.15.0"
 goreleaser = "latest"
-jactionlint = "2.7.0"
-prek = "0.5.12"
+jactionlint = "v2.7.1"
+prek = "0.6.0"
 
 [settings]
 lockfile = true
