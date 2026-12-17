@@ -44,7 +44,7 @@ byline token refresh --app agy
 
 ## Harness Plugins
 
-Each plugin configures `byline serve --app <harness>`, identity-routing guidance, and two skills (`write-issue` and `work-issue`). When keeping a personal `linear` MCP server alongside `byline` for explicit human actions, configure that personal server with `ask` permissions in the harness.
+Each plugin configures `byline serve --app <harness>`, identity-routing guidance, and two skills (`write-issue` and `work-issue`). The proxy appears to the agent as the `linear` MCP server. To let an agent act as you on request, add your personal connection under the name `linear-me` with `ask` permissions in the harness.
 
 ### Antigravity (`--app agy`)
 

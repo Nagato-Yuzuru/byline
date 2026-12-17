@@ -50,7 +50,7 @@ func checkAGYBundle(t *testing.T, root string) {
 	checkMCPApp(t, filepath.Join(root, "plugins", "agy", "mcp_config.json"), "agy")
 
 	rule := mustRead(t, filepath.Join(root, "plugins", "agy", "rules", "AGENTS.md"))
-	if !strings.Contains(rule, "`byline`") || !strings.Contains(rule, "`linear`") {
+	if !strings.Contains(rule, "`linear`") || !strings.Contains(rule, "`linear-me`") {
 		t.Errorf("agy rules/AGENTS.md missing routing guidance: %q", rule)
 	}
 
@@ -134,7 +134,7 @@ func checkMCPApp(t *testing.T, path, wantApp string) {
 		} `json:"mcpServers"`
 	}
 	mustReadJSON(t, path, &cfg)
-	srv := cfg.MCPServers["byline"]
+	srv := cfg.MCPServers["linear"]
 	wantArgs := []string{"serve", "--app", wantApp}
 	if srv.Command != "byline" || !slices.Equal(srv.Args, wantArgs) {
 		t.Errorf("%s server = %+v, want byline %v", path, srv, wantArgs)

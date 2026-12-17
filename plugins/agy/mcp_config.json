@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "byline": {
+    "linear": {
       "command": "byline",
       "args": [
         "serve",

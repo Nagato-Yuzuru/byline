@@ -31,9 +31,13 @@ const (
 	appAGY    = "agy"
 	appClaude = "claude"
 
-	routingRule = `# Linear via byline
+	// serverName is what the harness shows the agent. The app identity takes
+	// the plain name, so an agent that reaches for Linear acts as the app.
+	serverName = "linear"
 
-- Route all Linear reads and writes through the **` + "`byline`" + `** MCP server (OAuth app identity). Call a separate **` + "`linear`" + `** MCP server (` + "`ask`" + `-gated personal identity) only when the person explicitly asks you to act as them (such as closing a top-level issue to ` + "`Done`" + ` and removing ` + "`agent`" + `, creating labels, or deleting items). When ` + "`byline`" + ` offers ` + "`byline_unavailable`" + ` or rejects a call, report its message to the person and stay on ` + "`byline`" + ` (call ` + "`byline_unavailable`" + ` to reconnect in place once fixed).
+	routingRule = `# Linear identity
+
+- The **` + "`linear`" + `** MCP server acts as your own Linear app; use it by default. A **` + "`linear-me`" + `** server, when configured, acts as the person: call it only when they explicitly ask you to act as them (such as closing a top-level issue to ` + "`Done`" + ` and removing ` + "`agent`" + `, creating labels, or deleting items). When ` + "`linear`" + ` offers ` + "`byline_unavailable`" + ` or rejects a call, report its message to the person and stay on ` + "`linear`" + ` (call ` + "`byline_unavailable`" + ` to reconnect in place once fixed).
 - The **` + "`agent`" + `** label marks any unconfirmed agent write (including drafted specs and RFCs); the person removes ` + "`agent`" + ` to mark it verified. Owned repositories belong to their Linear ` + "`project`" + `, while external OSS repositories use existing ` + "`repo:*`" + ` and ` + "`kind:*`" + ` labels.
 `
 )
@@ -301,7 +305,7 @@ Bundles the `+"`byline`"+` Linear MCP proxy configuration (`+"`byline serve --ap
 func serverConfig(app string) mcpConfig {
 	return mcpConfig{
 		MCPServers: map[string]mcpServer{
-			pluginName: {
+			serverName: {
 				Command: "byline",
 				Args:    []string{"serve", "--app", app},
 			},
