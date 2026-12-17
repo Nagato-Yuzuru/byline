@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/guard"
+	"github.com/Nagato-Yuzuru/byline/internal/guard"
 )
 
 func TestParseCategory(t *testing.T) {

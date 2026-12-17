@@ -2,7 +2,7 @@ package config
 
 import "slices"
 
-// The catalog is sublinear's reviewed decision about every tool Linear's MCP
+// The catalog is byline's reviewed decision about every tool Linear's MCP
 // server offered on 2026-12-10. A tool missing from both lists has not been
 // reviewed: it stays hidden, and the proxy reports it so that it gets a
 // decision here.

@@ -1,12 +1,12 @@
 {
-  "name": "sublinear",
+  "name": "byline",
   "description": "Linear MCP proxy that lets a coding agent act as a Linear app, not as you",
   "owner": {
     "name": "Nagato-Yuzuru"
   },
   "plugins": [
     {
-      "name": "sublinear",
+      "name": "byline",
       "source": "./plugins/claude",
       "version": "0.0.0",
       "description": "Linear MCP proxy that lets a coding agent act as a Linear app, not as you",

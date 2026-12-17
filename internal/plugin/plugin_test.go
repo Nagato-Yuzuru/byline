@@ -12,7 +12,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/plugin"
+	"github.com/Nagato-Yuzuru/byline/internal/plugin"
 )
 
 func TestSync(t *testing.T) {
@@ -43,14 +43,14 @@ func checkAGYBundle(t *testing.T, root string) {
 		License string `json:"license"`
 	}
 	mustReadJSON(t, filepath.Join(root, "plugins", "agy", "plugin.json"), &m)
-	if m.Name != "sublinear" || m.Version != "1.2.3" || m.License != "WTFPL" {
-		t.Errorf("agy plugin.json = %+v, want sublinear 1.2.3 WTFPL", m)
+	if m.Name != "byline" || m.Version != "1.2.3" || m.License != "WTFPL" {
+		t.Errorf("agy plugin.json = %+v, want byline 1.2.3 WTFPL", m)
 	}
 
 	checkMCPApp(t, filepath.Join(root, "plugins", "agy", "mcp_config.json"), "agy")
 
 	rule := mustRead(t, filepath.Join(root, "plugins", "agy", "rules", "AGENTS.md"))
-	if !strings.Contains(rule, "`sublinear`") || !strings.Contains(rule, "`linear`") {
+	if !strings.Contains(rule, "`linear`") || !strings.Contains(rule, "`linear-me`") {
 		t.Errorf("agy rules/AGENTS.md missing routing guidance: %q", rule)
 	}
 
@@ -69,8 +69,8 @@ func checkClaudeBundle(t *testing.T, root string) {
 		Version string `json:"version"`
 	}
 	mustReadJSON(t, filepath.Join(root, "plugins", "claude", ".claude-plugin", "plugin.json"), &m)
-	if m.Name != "sublinear" || m.Version != "1.2.3" {
-		t.Errorf("claude plugin.json = %+v, want sublinear 1.2.3", m)
+	if m.Name != "byline" || m.Version != "1.2.3" {
+		t.Errorf("claude plugin.json = %+v, want byline 1.2.3", m)
 	}
 
 	checkMCPApp(t, filepath.Join(root, "plugins", "claude", ".mcp.json"), "claude")
@@ -134,10 +134,10 @@ func checkMCPApp(t *testing.T, path, wantApp string) {
 		} `json:"mcpServers"`
 	}
 	mustReadJSON(t, path, &cfg)
-	srv := cfg.MCPServers["sublinear"]
+	srv := cfg.MCPServers["linear"]
 	wantArgs := []string{"serve", "--app", wantApp}
-	if srv.Command != "sublinear" || !slices.Equal(srv.Args, wantArgs) {
-		t.Errorf("%s server = %+v, want sublinear %v", path, srv, wantArgs)
+	if srv.Command != "byline" || !slices.Equal(srv.Args, wantArgs) {
+		t.Errorf("%s server = %+v, want byline %v", path, srv, wantArgs)
 	}
 }
 

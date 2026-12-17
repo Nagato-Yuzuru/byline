@@ -13,13 +13,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/token"
+	"github.com/Nagato-Yuzuru/byline/internal/token"
 )
 
 func TestWriteThenRead(t *testing.T) {
 	t.Parallel()
 
-	file := filepath.Join(t.TempDir(), "state", "sublinear", "agy.token")
+	file := filepath.Join(t.TempDir(), "state", "byline", "agy.token")
 	for _, want := range []string{"first", "second"} { // the second write replaces the first
 		if err := token.Write(file, parse(t, want)); err != nil {
 			t.Fatalf("Write: %v", err)

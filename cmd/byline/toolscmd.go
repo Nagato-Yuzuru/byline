@@ -12,15 +12,15 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/spf13/cobra"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/proxy"
+	"github.com/Nagato-Yuzuru/byline/internal/proxy"
 )
 
 func toolsCommand() *cobra.Command {
 	var s settings
 	cmd := &cobra.Command{
 		Use:   "tools --app NAME",
-		Short: "List Linear's tools and whether sublinear offers them",
-		Long: "Connect to Linear as the app and list every tool its MCP server offers, with sublinear's decision.\n\n" +
+		Short: "List Linear's tools and whether byline offers them",
+		Long: "Connect to Linear as the app and list every tool its MCP server offers, with byline's decision.\n\n" +
 			"An unreviewed tool is hidden until it gets a decision: in the catalog (internal/config/catalog.go)\n" +
 			"for every installation, or in the config file's [tools] rules for this machine.\n" +
 			"Unreviewed tools are listed first, with Linear's description.",
@@ -30,7 +30,7 @@ func toolsCommand() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			self := &mcp.Implementation{Name: "sublinear", Version: buildVersion()}
+			self := &mcp.Implementation{Name: "byline", Version: buildVersion()}
 			return listTools(cmd.Context(), connector(src, dialer(self)), cmd.OutOrStdout())
 		},
 	}
@@ -38,7 +38,7 @@ func toolsCommand() *cobra.Command {
 	return cmd
 }
 
-// decision is what sublinear does with one upstream tool, in the order listTools shows them.
+// decision is what byline does with one upstream tool, in the order listTools shows them.
 type decision int
 
 const (

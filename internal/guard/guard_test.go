@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/guard"
+	"github.com/Nagato-Yuzuru/byline/internal/guard"
 )
 
 const signature = "\n\n---\n*mac · oxc@fix-parser*"

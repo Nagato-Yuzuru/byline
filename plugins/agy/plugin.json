@@ -1,11 +1,11 @@
 {
-  "name": "sublinear",
+  "name": "byline",
   "version": "0.0.0",
   "description": "Linear MCP proxy that lets a coding agent act as a Linear app, not as you",
   "author": {
     "name": "Nagato-Yuzuru",
     "url": "https://github.com/Nagato-Yuzuru"
   },
-  "repository": "https://github.com/Nagato-Yuzuru/sublinear",
+  "repository": "https://github.com/Nagato-Yuzuru/byline",
   "license": "WTFPL"
 }

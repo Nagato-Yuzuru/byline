@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "sublinear": {
-      "command": "sublinear",
+    "linear": {
+      "command": "byline",
       "args": [
         "serve",
         "--app",

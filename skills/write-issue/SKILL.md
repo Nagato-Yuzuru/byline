@@ -14,7 +14,7 @@ description: >-
 - Anchor claims to durable pointers (branch, commit SHA, PR link, `file:line` or symbol names, and Linear relations `parentId`, `blocks`, `blockedBy`, `relatedTo`) instead of pasting code blocks that drift. Name the commit or branch checked at writing time so the next reader verifies live state before acting.
 - Record rejected designs and dead ends alongside the chosen path so the next session skips known traps.
 - Redact secrets, tokens, credentials, and private environment values.
-- Omit manual origin footers and `agent` tags. `sublinear` appends `*host · repo@branch*` and attaches `agent` plus any existing `repo:<repo>` label automatically (relay any missing-label note from `sublinear` to the person rather than creating labels). Attach the repository's Linear `project` for owned codebases, or existing `repo:*` and `kind:*` labels for external OSS work.
+- Omit manual origin footers and `agent` tags. `byline` appends `*host · repo@branch*` and attaches `agent` plus any existing `repo:<repo>` label automatically (relay any missing-label note from `byline` to the person rather than creating labels). Attach the repository's Linear `project` for owned codebases, or existing `repo:*` and `kind:*` labels for external OSS work.
 
 ## Card shapes
 

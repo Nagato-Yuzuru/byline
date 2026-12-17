@@ -21,19 +21,23 @@ var ErrInvalid = errors.New("invalid plugin source")
 var ErrWrite = errors.New("write plugin bundle")
 
 const (
-	pluginName        = "sublinear"
+	pluginName        = "byline"
 	pluginDescription = "Linear MCP proxy that lets a coding agent act as a Linear app, not as you"
 	pluginAuthor      = "Nagato-Yuzuru"
 	pluginAuthorURL   = "https://github.com/Nagato-Yuzuru"
-	pluginRepoURL     = "https://github.com/Nagato-Yuzuru/sublinear"
+	pluginRepoURL     = "https://github.com/Nagato-Yuzuru/byline"
 	pluginLicense     = "WTFPL"
 
 	appAGY    = "agy"
 	appClaude = "claude"
 
-	routingRule = `# Linear via sublinear
+	// serverName is what the harness shows the agent. The app identity takes
+	// the plain name, so an agent that reaches for Linear acts as the app.
+	serverName = "linear"
 
-- Route all Linear reads and writes through the **` + "`sublinear`" + `** MCP server (OAuth app identity). Call a separate **` + "`linear`" + `** MCP server (` + "`ask`" + `-gated personal identity) only when the person explicitly asks you to act as them (such as closing a top-level issue to ` + "`Done`" + ` and removing ` + "`agent`" + `, creating labels, or deleting items). When ` + "`sublinear`" + ` offers ` + "`sublinear_unavailable`" + ` or rejects a call, report its message to the person and stay on ` + "`sublinear`" + ` (call ` + "`sublinear_unavailable`" + ` to reconnect in place once fixed).
+	routingRule = `# Linear identity
+
+- The **` + "`linear`" + `** MCP server acts as your own Linear app; use it by default. A **` + "`linear-me`" + `** server, when configured, acts as the person: call it only when they explicitly ask you to act as them (such as closing a top-level issue to ` + "`Done`" + ` and removing ` + "`agent`" + `, creating labels, or deleting items). When ` + "`linear`" + ` offers ` + "`byline_unavailable`" + ` or rejects a call, report its message to the person and stay on ` + "`linear`" + ` (call ` + "`byline_unavailable`" + ` to reconnect in place once fixed).
 - The **` + "`agent`" + `** label marks any unconfirmed agent write (including drafted specs and RFCs); the person removes ` + "`agent`" + ` to mark it verified. Owned repositories belong to their Linear ` + "`project`" + `, while external OSS repositories use existing ` + "`repo:*`" + ` and ` + "`kind:*`" + ` labels.
 `
 )
@@ -230,7 +234,7 @@ func writeAGY(dir, version string, skills []skillFile) error {
 	if err := writeBytes(filepath.Join(dir, "rules", "AGENTS.md"), []byte(routingRule), 0o644); err != nil {
 		return err
 	}
-	if err := writeBytes(filepath.Join(dir, "README.md"), []byte(pluginReadme("Antigravity", appAGY, "agy plugin install https://github.com/Nagato-Yuzuru/sublinear/tree/main/plugins/agy\n# or from a local checkout:\nagy plugin install ./plugins/agy")), 0o644); err != nil {
+	if err := writeBytes(filepath.Join(dir, "README.md"), []byte(pluginReadme("Antigravity", appAGY, "agy plugin install https://github.com/Nagato-Yuzuru/byline/tree/main/plugins/agy\n# or from a local checkout:\nagy plugin install ./plugins/agy")), 0o644); err != nil {
 		return err
 	}
 	return syncSkillTree(filepath.Join(dir, "skills"), skills)
@@ -265,7 +269,7 @@ func writeClaude(dir, version string, skills []skillFile) error {
 	if err := writeBytes(filepath.Join(dir, "hooks", "session-start.sh"), script, 0o755); err != nil {
 		return err
 	}
-	if err := writeBytes(filepath.Join(dir, "README.md"), []byte(pluginReadme("Claude Code", appClaude, "/plugin install sublinear --marketplace Nagato-Yuzuru/sublinear")), 0o644); err != nil {
+	if err := writeBytes(filepath.Join(dir, "README.md"), []byte(pluginReadme("Claude Code", appClaude, "/plugin install byline --marketplace Nagato-Yuzuru/byline")), 0o644); err != nil {
 		return err
 	}
 	return syncSkillTree(filepath.Join(dir, "skills"), skills)
@@ -284,14 +288,14 @@ func pluginManifest(version string, net *claudeNetwork) manifest {
 }
 
 func pluginReadme(harness, app, installCmd string) string {
-	return fmt.Sprintf(`# sublinear (%s plugin)
+	return fmt.Sprintf(`# byline (%s plugin)
 
-Bundles the `+"`sublinear`"+` Linear MCP proxy configuration (`+"`sublinear serve --app %s`"+`), identity-routing guidance, and skills (`+"`write-issue`"+`, `+"`work-issue`"+`) so %s acts as a dedicated Linear OAuth app rather than your personal account.
+Bundles the `+"`byline`"+` Linear MCP proxy configuration (`+"`byline serve --app %s`"+`), identity-routing guidance, and skills (`+"`write-issue`"+`, `+"`work-issue`"+`) so %s acts as a dedicated Linear OAuth app rather than your personal account.
 
 ## Prerequisites and Setup
 
-1. Install the `+"`sublinear`"+` CLI binary onto `+"`PATH`"+`.
-2. Configure `+"`[apps.%s]`"+` in `+"`$XDG_CONFIG_HOME/sublinear/config.toml`"+` and mint an app token with `+"`sublinear token refresh --app %s`"+`. See the root [README.md](../../README.md) for OAuth app setup details.
+1. Install the `+"`byline`"+` CLI binary onto `+"`PATH`"+`.
+2. Configure `+"`[apps.%s]`"+` in `+"`$XDG_CONFIG_HOME/byline/config.toml`"+` and mint an app token with `+"`byline token refresh --app %s`"+`. See the root [README.md](../../README.md) for OAuth app setup details.
 
 ## Install
 
@@ -301,8 +305,8 @@ Bundles the `+"`sublinear`"+` Linear MCP proxy configuration (`+"`sublinear serv
 func serverConfig(app string) mcpConfig {
 	return mcpConfig{
 		MCPServers: map[string]mcpServer{
-			pluginName: {
-				Command: "sublinear",
+			serverName: {
+				Command: "byline",
 				Args:    []string{"serve", "--app", app},
 			},
 		},

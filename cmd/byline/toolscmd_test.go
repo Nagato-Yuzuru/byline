@@ -9,7 +9,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/proxy"
+	"github.com/Nagato-Yuzuru/byline/internal/proxy"
 )
 
 func TestListTools(t *testing.T) {

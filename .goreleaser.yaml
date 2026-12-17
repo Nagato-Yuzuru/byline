@@ -1,12 +1,12 @@
 # yaml-language-server: $schema=https://goreleaser.com/static/schema.json
 version: 2
 
-project_name: sublinear
+project_name: byline
 
 builds:
-  - id: sublinear
-    main: ./cmd/sublinear
-    binary: sublinear
+  - id: byline
+    main: ./cmd/byline
+    binary: byline
     env:
       - CGO_ENABLED=0
     flags:

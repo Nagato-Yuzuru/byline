@@ -14,13 +14,13 @@ import (
 	"github.com/spf13/cobra"
 	"golang.org/x/term"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/config"
-	"github.com/Nagato-Yuzuru/sublinear/internal/token"
+	"github.com/Nagato-Yuzuru/byline/internal/config"
+	"github.com/Nagato-Yuzuru/byline/internal/token"
 )
 
 const (
-	envClientID     = "SUBLINEAR_CLIENT_ID"
-	envClientSecret = "SUBLINEAR_CLIENT_SECRET" //nolint:gosec // the name of a variable, not a credential
+	envClientID     = "BYLINE_CLIENT_ID"
+	envClientSecret = "BYLINE_CLIENT_SECRET" //nolint:gosec // the name of a variable, not a credential
 	oauthTimeout    = 30 * time.Second
 	maxSecretBytes  = 64 << 10
 )

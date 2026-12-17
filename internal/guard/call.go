@@ -17,11 +17,11 @@ const (
 )
 
 const (
-	rejectComplete = "sublinear: an agent does not complete a top-level issue. " +
+	rejectComplete = "byline: an agent does not complete a top-level issue. " +
 		"Move it to In Review and mention the person in a comment; they accept the work."
-	rejectReplaceLabels = "sublinear: on an existing issue use addLabels and removeLabels; " +
+	rejectReplaceLabels = "byline: on an existing issue use addLabels and removeLabels; " +
 		"labels replaces the whole set and can drop labels the person relies on."
-	rejectRemoveAgent = "sublinear: only the person removes the \"agent\" label; removing it means they verified the issue."
+	rejectRemoveAgent = "byline: only the person removes the \"agent\" label; removing it means they verified the issue."
 )
 
 // call is a tool call as the guard understands it. Parsing decides which
@@ -102,7 +102,7 @@ func repoLabelled(ctx context.Context, g *Guard, labels Labels, origin Origin) (
 		return nil, "", fmt.Errorf("look up label %s: %w", name, err)
 	}
 	if !exists {
-		return labels, fmt.Sprintf("sublinear: the label %q does not exist, so this issue has no repo label. "+
+		return labels, fmt.Sprintf("byline: the label %q does not exist, so this issue has no repo label. "+
 			"Tell the person; do not create the label yourself.", name), nil
 	}
 	return labels.With(name), "", nil

@@ -1,4 +1,4 @@
-module github.com/Nagato-Yuzuru/sublinear
+module github.com/Nagato-Yuzuru/byline
 
 go 1.27.4
 

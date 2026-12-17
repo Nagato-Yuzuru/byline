@@ -12,10 +12,10 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/config"
-	"github.com/Nagato-Yuzuru/sublinear/internal/guard"
-	"github.com/Nagato-Yuzuru/sublinear/internal/proxy"
-	"github.com/Nagato-Yuzuru/sublinear/internal/token"
+	"github.com/Nagato-Yuzuru/byline/internal/config"
+	"github.com/Nagato-Yuzuru/byline/internal/guard"
+	"github.com/Nagato-Yuzuru/byline/internal/proxy"
+	"github.com/Nagato-Yuzuru/byline/internal/token"
 )
 
 // fakeLinear is an in-memory MCP server standing in for Linear's. Its tools
@@ -146,7 +146,7 @@ func TestConnectorRefuses(t *testing.T) {
 			if !errors.Is(err, tc.wantErr) {
 				t.Fatalf("connect = %v, want %v", err, tc.wantErr)
 			}
-			if hinted := strings.Contains(err.Error(), "sublinear token refresh --app claude-code"); hinted != tc.wantHint {
+			if hinted := strings.Contains(err.Error(), "byline token refresh --app claude-code"); hinted != tc.wantHint {
 				t.Errorf("error %q: names the renew command = %v, want %v", err, hinted, tc.wantHint)
 			}
 		})
@@ -169,7 +169,7 @@ func TestProxyEndToEnd(t *testing.T) {
 	}
 	origin := func(context.Context) guard.Origin { return guard.Origin{Host: "mac", Repo: "oxc", Branch: "main"} }
 
-	local := mcp.NewServer(&mcp.Implementation{Name: "sublinear", Version: "0"}, nil)
+	local := mcp.NewServer(&mcp.Implementation{Name: "byline", Version: "0"}, nil)
 	p := proxy.New(local, connector(src, dial), proxy.Options{Intercept: intercept(origin)})
 	t.Cleanup(p.Close)
 	if err := p.Reload(t.Context()); err != nil {

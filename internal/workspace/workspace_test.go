@@ -4,7 +4,7 @@ import (
 	"os/exec"
 	"testing"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/workspace"
+	"github.com/Nagato-Yuzuru/byline/internal/workspace"
 )
 
 func gitRepo(t *testing.T, commands ...[]string) string {
@@ -45,7 +45,7 @@ func TestDetect(t *testing.T) {
 			name: "git config outranks remotes",
 			commands: [][]string{
 				{"remote", "add", "origin", "git@github.com:me/fork.git"},
-				{"config", "sublinear.repo", "ruff-ty"},
+				{"config", "byline.repo", "ruff-ty"},
 			},
 			want: workspace.Info{Repo: "ruff-ty", Branch: "work"},
 		},
