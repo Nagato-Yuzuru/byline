@@ -18,10 +18,10 @@ type Info struct {
 }
 
 // Detect inspects dir. The repository name comes from the first of: the
-// sublinear.repo git config value, the "upstream" remote, the "origin" remote.
+// byline.repo git config value, the "upstream" remote, the "origin" remote.
 // Anything git cannot answer is left empty.
 func Detect(ctx context.Context, dir string) Info {
-	repo := git(ctx, dir, "config", "--get", "sublinear.repo")
+	repo := git(ctx, dir, "config", "--get", "byline.repo")
 	for _, remote := range []string{"upstream", "origin"} {
 		if repo != "" {
 			break

@@ -7,7 +7,7 @@ import (
 	"io"
 	"os"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/plugin"
+	"github.com/Nagato-Yuzuru/byline/internal/plugin"
 )
 
 func main() {

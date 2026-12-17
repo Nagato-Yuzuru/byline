@@ -1,4 +1,4 @@
-// Package config locates and loads sublinear's configuration and state files.
+// Package config locates and loads byline's configuration and state files.
 package config
 
 import (
@@ -27,7 +27,7 @@ var ErrInvalid = errors.New("invalid config")
 // directory cannot be determined.
 var ErrNoHome = errors.New("home directory unknown")
 
-const appDir = "sublinear"
+const appDir = "byline"
 
 // DefaultUpstream is Linear's hosted MCP endpoint.
 const DefaultUpstream = "https://mcp.linear.app/mcp"
@@ -85,7 +85,7 @@ type Config struct {
 }
 
 // Tools selects which upstream tools the proxy exposes: the person's own
-// rules first, then sublinear's catalog. A tool neither knows is hidden.
+// rules first, then byline's catalog. A tool neither knows is hidden.
 type Tools struct {
 	// Deny hides the matching tools.
 	Deny []Pattern
@@ -156,13 +156,13 @@ type settings struct {
 }
 
 // envKeys maps the environment variables that carry settings to their keys.
-// Other SUBLINEAR_ variables are not settings and are ignored.
+// Other BYLINE_ variables are not settings and are ignored.
 func envKeys() map[string]string {
 	return map[string]string{
-		"SUBLINEAR_UPSTREAM":    "upstream",
-		"SUBLINEAR_TOKEN_FILE":  "token_file",
-		"SUBLINEAR_TOOLS_DENY":  "tools.deny",
-		"SUBLINEAR_TOOLS_ALLOW": "tools.allow",
+		"BYLINE_UPSTREAM":    "upstream",
+		"BYLINE_TOKEN_FILE":  "token_file",
+		"BYLINE_TOOLS_DENY":  "tools.deny",
+		"BYLINE_TOOLS_ALLOW": "tools.allow",
 	}
 }
 
@@ -195,7 +195,7 @@ func Load(src Source) (Config, error) {
 	cfg.TokenFile = cmp.Or(raw.TokenFile, src.Dirs.TokenFile(src.App))
 	cfg.ClientID = cmp.Or(
 		strings.TrimSpace(src.Overrides.ClientID),
-		strings.TrimSpace(lookupEnv(src.Environ, "SUBLINEAR_CLIENT_ID")),
+		strings.TrimSpace(lookupEnv(src.Environ, "BYLINE_CLIENT_ID")),
 		strings.TrimSpace(raw.Apps[src.App.String()].ClientID),
 	)
 	return cfg, nil
@@ -228,7 +228,7 @@ func gather(src Source) (settings, error) {
 
 	keys := envKeys()
 	fromEnv := env.Provider(".", env.Opt{
-		Prefix:      "SUBLINEAR_",
+		Prefix:      "BYLINE_",
 		EnvironFunc: func() []string { return src.Environ },
 		TransformFunc: func(name, value string) (string, any) {
 			key := keys[name]
@@ -319,11 +319,11 @@ func ResolveDirs(getenv func(string) string, home func() (string, error)) (Dirs,
 	return Dirs{config: filepath.Join(cfg, appDir), state: filepath.Join(state, appDir)}, nil
 }
 
-// ConfigFile is the default configuration file, sublinear/config.toml under
+// ConfigFile is the default configuration file, byline/config.toml under
 // the configuration base.
 func (d Dirs) ConfigFile() string { return filepath.Join(d.config, "config.toml") }
 
-// TokenDir is where the default token files live, sublinear under the state base.
+// TokenDir is where the default token files live, byline under the state base.
 func (d Dirs) TokenDir() string { return d.state }
 
 // TokenFile is the default access-token file for app, <app>.token in [Dirs.TokenDir].

@@ -8,8 +8,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/guard"
-	"github.com/Nagato-Yuzuru/sublinear/internal/linear"
+	"github.com/Nagato-Yuzuru/byline/internal/guard"
+	"github.com/Nagato-Yuzuru/byline/internal/linear"
 )
 
 // fakeCaller answers each tool with a canned result and records the calls.

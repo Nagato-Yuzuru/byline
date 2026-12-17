@@ -1,4 +1,4 @@
-// Command sublinear is a Linear MCP proxy.
+// Command byline is a Linear MCP proxy.
 package main
 
 import (
@@ -15,7 +15,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/config"
+	"github.com/Nagato-Yuzuru/byline/internal/config"
 )
 
 func main() {
@@ -23,14 +23,14 @@ func main() {
 	defer stop()
 
 	if err := run(ctx, os.Args[1:], os.Stdin, os.Stdout, os.Stderr); err != nil {
-		_, _ = fmt.Fprintf(os.Stderr, "sublinear: %v\n", err)
+		_, _ = fmt.Fprintf(os.Stderr, "byline: %v\n", err)
 		os.Exit(1)
 	}
 }
 
 func run(ctx context.Context, args []string, stdin io.Reader, stdout, stderr io.Writer) error {
 	root := &cobra.Command{
-		Use:     "sublinear",
+		Use:     "byline",
 		Short:   "Linear MCP proxy that lets a coding agent act as a Linear app, not as you",
 		Version: buildVersion(),
 		// Errors are printed once, by main; usage is not repeated on every failure.
@@ -58,8 +58,8 @@ type settings struct {
 func (s *settings) register(cmd *cobra.Command) {
 	flags := cmd.Flags()
 	flags.StringVar(&s.app, "app", "", "name of the Linear app to act as; selects its token file")
-	flags.StringVar(&s.configFile, "config", "", "config file (default $XDG_CONFIG_HOME/sublinear/config.toml)")
-	flags.StringVar(&s.overrides.TokenFile, "token-file", "", "access token file (default $XDG_STATE_HOME/sublinear/<app>.token)")
+	flags.StringVar(&s.configFile, "config", "", "config file (default $XDG_CONFIG_HOME/byline/config.toml)")
+	flags.StringVar(&s.overrides.TokenFile, "token-file", "", "access token file (default $XDG_STATE_HOME/byline/<app>.token)")
 	flags.StringVar(&s.overrides.Upstream, "upstream", "", "upstream MCP endpoint (default "+config.DefaultUpstream+")")
 	// Every command acts for one app; completion of its name is a convenience.
 	_ = cmd.MarkFlagRequired("app")                        //nolint:errcheck // fails only for an unknown flag name

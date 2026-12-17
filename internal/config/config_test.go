@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/config"
+	"github.com/Nagato-Yuzuru/byline/internal/config"
 )
 
 func agy(t *testing.T) config.AppName {
@@ -107,13 +107,13 @@ func TestResolveDirsFollowsXDG(t *testing.T) {
 	t.Parallel()
 
 	d := dirs(t, map[string]string{"XDG_CONFIG_HOME": "/x/config", "XDG_STATE_HOME": "relative/ignored"})
-	if got := d.ConfigFile(); got != "/x/config/sublinear/config.toml" {
+	if got := d.ConfigFile(); got != "/x/config/byline/config.toml" {
 		t.Errorf("ConfigFile = %q", got)
 	}
-	if got := d.TokenFile(agy(t)); got != "/home/u/.local/state/sublinear/agy.token" {
+	if got := d.TokenFile(agy(t)); got != "/home/u/.local/state/byline/agy.token" {
 		t.Errorf("TokenFile = %q", got)
 	}
-	if got := d.TokenDir(); got != "/home/u/.local/state/sublinear" {
+	if got := d.TokenDir(); got != "/home/u/.local/state/byline" {
 		t.Errorf("TokenDir = %q", got)
 	}
 }
@@ -147,27 +147,27 @@ func TestLoadLayers(t *testing.T) {
 		{
 			name: "defaults",
 			src:  config.Source{App: agy(t), Dirs: state, File: "/absent.toml"},
-			want: struct{ Upstream, TokenFile string }{Upstream: config.DefaultUpstream, TokenFile: "/state/sublinear/agy.token"},
+			want: struct{ Upstream, TokenFile string }{Upstream: config.DefaultUpstream, TokenFile: "/state/byline/agy.token"},
 		},
 		{
 			name: "file overrides defaults",
 			src:  config.Source{App: agy(t), Dirs: state, File: file},
-			want: struct{ Upstream, TokenFile string }{Upstream: "https://file.example/mcp", TokenFile: "/state/sublinear/agy.token"},
+			want: struct{ Upstream, TokenFile string }{Upstream: "https://file.example/mcp", TokenFile: "/state/byline/agy.token"},
 		},
 		{
 			name: "environment overrides file and ignores non-settings",
 			src: config.Source{App: agy(t), Dirs: state, File: file, Environ: []string{
-				"SUBLINEAR_UPSTREAM=https://env.example/mcp",
-				"SUBLINEAR_TOOLS_DENY=a,b_*",
-				"SUBLINEAR_CLIENT_SECRET=never-a-setting",
+				"BYLINE_UPSTREAM=https://env.example/mcp",
+				"BYLINE_TOOLS_DENY=a,b_*",
+				"BYLINE_CLIENT_SECRET=never-a-setting",
 			}},
-			want: struct{ Upstream, TokenFile string }{Upstream: "https://env.example/mcp", TokenFile: "/state/sublinear/agy.token"},
+			want: struct{ Upstream, TokenFile string }{Upstream: "https://env.example/mcp", TokenFile: "/state/byline/agy.token"},
 		},
 		{
 			name: "flags override environment",
 			src: config.Source{
 				App: agy(t), File: file,
-				Environ:   []string{"SUBLINEAR_UPSTREAM=https://env.example/mcp"},
+				Environ:   []string{"BYLINE_UPSTREAM=https://env.example/mcp"},
 				Overrides: config.Overrides{Upstream: "https://flag.example/mcp", TokenFile: "/t"},
 			},
 			want: struct{ Upstream, TokenFile string }{Upstream: "https://flag.example/mcp", TokenFile: "/t"},
@@ -191,7 +191,7 @@ func TestLoadLayers(t *testing.T) {
 		t.Fatalf("Load: %v", err)
 	}
 	if !got.Tools.Reviewed("a") || !got.Tools.Reviewed("b_x") || got.Tools.Reviewed("from_file") {
-		t.Errorf("SUBLINEAR_TOOLS_DENY did not replace the file's denials: %+v", got.Tools)
+		t.Errorf("BYLINE_TOOLS_DENY did not replace the file's denials: %+v", got.Tools)
 	}
 }
 
@@ -255,7 +255,7 @@ client_id = "dotted-app"
 			src: config.Source{
 				App:     agy(t),
 				File:    file,
-				Environ: []string{"SUBLINEAR_CLIENT_ID=from-env"},
+				Environ: []string{"BYLINE_CLIENT_ID=from-env"},
 			},
 			want: "from-env",
 		},
@@ -264,7 +264,7 @@ client_id = "dotted-app"
 			src: config.Source{
 				App:       agy(t),
 				File:      file,
-				Environ:   []string{"SUBLINEAR_CLIENT_ID=from-env"},
+				Environ:   []string{"BYLINE_CLIENT_ID=from-env"},
 				Overrides: config.Overrides{ClientID: "from-flag"},
 			},
 			want: "from-flag",

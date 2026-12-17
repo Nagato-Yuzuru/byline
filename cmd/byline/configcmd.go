@@ -10,7 +10,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/config"
+	"github.com/Nagato-Yuzuru/byline/internal/config"
 )
 
 func configCommand() *cobra.Command {

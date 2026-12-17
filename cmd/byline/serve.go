@@ -11,12 +11,12 @@ import (
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 	"github.com/spf13/cobra"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/config"
-	"github.com/Nagato-Yuzuru/sublinear/internal/guard"
-	"github.com/Nagato-Yuzuru/sublinear/internal/linear"
-	"github.com/Nagato-Yuzuru/sublinear/internal/proxy"
-	"github.com/Nagato-Yuzuru/sublinear/internal/token"
-	"github.com/Nagato-Yuzuru/sublinear/internal/workspace"
+	"github.com/Nagato-Yuzuru/byline/internal/config"
+	"github.com/Nagato-Yuzuru/byline/internal/guard"
+	"github.com/Nagato-Yuzuru/byline/internal/linear"
+	"github.com/Nagato-Yuzuru/byline/internal/proxy"
+	"github.com/Nagato-Yuzuru/byline/internal/token"
+	"github.com/Nagato-Yuzuru/byline/internal/workspace"
 )
 
 func serveCommand() *cobra.Command {
@@ -59,7 +59,7 @@ func serve(ctx context.Context, src config.Source, stderr io.Writer) error {
 	// Logs go to stderr so stdout remains dedicated to MCP stdio JSON-RPC frames.
 	logger := slog.New(slog.NewTextHandler(stderr, nil)).With(slog.String("app", src.App.String()))
 	logger.InfoContext(ctx, "serving", slog.String("version", buildVersion()), slog.String("config", src.File))
-	self := &mcp.Implementation{Name: "sublinear", Version: buildVersion()}
+	self := &mcp.Implementation{Name: "byline", Version: buildVersion()}
 	srv := mcp.NewServer(self, nil)
 
 	origin := func(ctx context.Context) guard.Origin {
@@ -167,10 +167,10 @@ func connector(src config.Source, dial dialFunc) proxy.Connect {
 
 // reviewCommand is what the person runs to see the tools awaiting review.
 func reviewCommand(app config.AppName) string {
-	return "sublinear tools --app " + app.String()
+	return "byline tools --app " + app.String()
 }
 
 // renewCommand is what the person runs to renew app's token.
 func renewCommand(app config.AppName) string {
-	return "sublinear token refresh --app " + app.String()
+	return "byline token refresh --app " + app.String()
 }

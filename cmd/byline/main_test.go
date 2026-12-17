@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/config"
-	"github.com/Nagato-Yuzuru/sublinear/internal/token"
+	"github.com/Nagato-Yuzuru/byline/internal/config"
+	"github.com/Nagato-Yuzuru/byline/internal/token"
 )
 
 func TestRun(t *testing.T) {
@@ -54,9 +54,9 @@ func TestRun(t *testing.T) {
 		{
 			name: "config check reports the effective configuration",
 			args: []string{"config", "check", "--app", "agy", "--upstream", "https://example.test/mcp"},
-			wantStdout: "config:     " + filepath.Join(dir, "config", "sublinear", "config.toml") + " (absent; defaults apply)\n" +
+			wantStdout: "config:     " + filepath.Join(dir, "config", "byline", "config.toml") + " (absent; defaults apply)\n" +
 				"upstream:   https://example.test/mcp\n" +
-				"token file: " + filepath.Join(dir, "state", "sublinear", "agy.token") + "\n" +
+				"token file: " + filepath.Join(dir, "state", "byline", "agy.token") + "\n" +
 				"client id:  (none)\n" +
 				"deny:       (none)\n" +
 				"allow:      (none)\n",
@@ -67,7 +67,7 @@ func TestRun(t *testing.T) {
 			wantErr: config.ErrInvalid,
 		},
 		{name: "an app name cannot leave the token directory", args: []string{"config", "check", "--app", "../agy"}, wantErr: config.ErrInvalid},
-		{name: "completion script is generated", args: []string{"completion", "zsh"}, wantStdout: "#compdef sublinear"},
+		{name: "completion script is generated", args: []string{"completion", "zsh"}, wantStdout: "#compdef byline"},
 	}
 
 	for _, tc := range tests {

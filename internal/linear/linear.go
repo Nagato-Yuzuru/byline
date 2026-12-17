@@ -11,7 +11,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/guard"
+	"github.com/Nagato-Yuzuru/byline/internal/guard"
 )
 
 // ErrResult marks a tool result the client cannot use: a tool-level error, or

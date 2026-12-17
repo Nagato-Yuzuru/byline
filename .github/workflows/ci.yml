@@ -87,4 +87,4 @@ jobs:
         run: go test -race -count=1 ./...
 
       - name: Build binary
-        run: go build -o bin/sublinear ./cmd/sublinear
+        run: go build -o bin/byline ./cmd/byline

@@ -14,7 +14,7 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/Nagato-Yuzuru/sublinear/internal/proxy"
+	"github.com/Nagato-Yuzuru/byline/internal/proxy"
 )
 
 const echoSchema = `{"type":"object","properties":{"body":{"type":"string"}},"required":["body"]}`
@@ -69,7 +69,7 @@ func TestReloadForwardsToolsAndCalls(t *testing.T) {
 	t.Parallel()
 
 	upstream := echoUpstream("echo")
-	local := mcp.NewServer(&mcp.Implementation{Name: "sublinear", Version: "0"}, nil)
+	local := mcp.NewServer(&mcp.Implementation{Name: "byline", Version: "0"}, nil)
 	p := proxy.New(local, func(context.Context) (proxy.Upstream, error) {
 		//nolint:contextcheck // the fake upstream lives for the test, not for one connect call
 		return proxy.Upstream{Session: connect(t, upstream)}, nil
@@ -111,7 +111,7 @@ func TestReloadLogsEachAttemptOnce(t *testing.T) {
 	errToken := errors.New("token expired")
 	fail := true
 	var log bytes.Buffer
-	local := mcp.NewServer(&mcp.Implementation{Name: "sublinear", Version: "0"}, nil)
+	local := mcp.NewServer(&mcp.Implementation{Name: "byline", Version: "0"}, nil)
 	p := proxy.New(local, func(context.Context) (proxy.Upstream, error) {
 		if fail {
 			return proxy.Upstream{}, errToken
@@ -205,7 +205,7 @@ func TestReloadAppliesExposeAndIntercept(t *testing.T) {
 	t.Parallel()
 
 	upstream := echoUpstream("save_comment", "delete_comment")
-	local := mcp.NewServer(&mcp.Implementation{Name: "sublinear", Version: "0"}, nil)
+	local := mcp.NewServer(&mcp.Implementation{Name: "byline", Version: "0"}, nil)
 	p := proxy.New(local, func(context.Context) (proxy.Upstream, error) {
 		//nolint:contextcheck // the fake upstream lives for the test, not for one connect call
 		session := connect(t, upstream)
@@ -260,7 +260,7 @@ func TestReloadReportsUnreviewedTools(t *testing.T) {
 	t.Parallel()
 
 	upstream := echoUpstream("save_comment", "brand_new")
-	local := mcp.NewServer(&mcp.Implementation{Name: "sublinear", Version: "0"}, nil)
+	local := mcp.NewServer(&mcp.Implementation{Name: "byline", Version: "0"}, nil)
 	var log bytes.Buffer
 	p := proxy.New(local, func(context.Context) (proxy.Upstream, error) {
 		//nolint:contextcheck // the fake upstream lives for the test, not for one connect call
@@ -269,7 +269,7 @@ func TestReloadReportsUnreviewedTools(t *testing.T) {
 			Expose:   func(tool string) bool { return tool == "save_comment" },
 			Reviewed: func(tool string) bool { return tool == "save_comment" },
 		}, nil
-	}, proxy.Options{Review: "sublinear tools --app claude", Logger: slog.New(slog.NewTextHandler(&log, nil))})
+	}, proxy.Options{Review: "byline tools --app claude", Logger: slog.New(slog.NewTextHandler(&log, nil))})
 	if err := p.Reload(t.Context()); err != nil {
 		t.Fatalf("Reload: %v", err)
 	}
@@ -289,7 +289,7 @@ func TestReloadReportsUnreviewedTools(t *testing.T) {
 		}
 		return texts(t, res)
 	}
-	if got := call(); len(got) != 2 || !strings.Contains(got[1], "brand_new") || !strings.Contains(got[1], "sublinear tools --app claude") {
+	if got := call(); len(got) != 2 || !strings.Contains(got[1], "brand_new") || !strings.Contains(got[1], "byline tools --app claude") {
 		t.Errorf("first call = %q, want the result then a notice naming the tool and the review command", got)
 	}
 	if got := call(); len(got) != 1 {
@@ -317,7 +317,7 @@ func TestReloadFollowsTheUpstream(t *testing.T) {
 		func() (proxy.Upstream, error) { return proxy.Upstream{}, errToken }, // the final retry
 	}
 	next := 0
-	local := mcp.NewServer(&mcp.Implementation{Name: "sublinear", Version: "0"}, nil)
+	local := mcp.NewServer(&mcp.Implementation{Name: "byline", Version: "0"}, nil)
 	p := proxy.New(local, func(context.Context) (proxy.Upstream, error) {
 		step := steps[next]
 		next++

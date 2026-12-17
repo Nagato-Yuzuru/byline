@@ -132,7 +132,7 @@ type Caller interface {
 
 // UnavailableTool is the only tool the server offers while the proxy is
 // unavailable.
-const UnavailableTool = "sublinear_unavailable"
+const UnavailableTool = "byline_unavailable"
 
 // Proxy keeps a local server's tools in step with an upstream connection that
 // can be replaced while the server runs.
@@ -190,8 +190,8 @@ func (c connected) notice(review string) string {
 	if len(c.unreviewed) == 0 || !c.told.CompareAndSwap(false, true) {
 		return ""
 	}
-	return fmt.Sprintf("sublinear: Linear offers tools that sublinear has not reviewed, so they are hidden: %s. "+
-		"Tell the person; each needs a decision in sublinear's tool catalog (`%s` lists them).",
+	return fmt.Sprintf("byline: Linear offers tools that byline has not reviewed, so they are hidden: %s. "+
+		"Tell the person; each needs a decision in byline's tool catalog (`%s` lists them).",
 		strings.Join(c.unreviewed, ", "), review)
 }
 
@@ -364,7 +364,7 @@ func (p *Proxy) CallTool(ctx context.Context, params *mcp.CallToolParams) (*mcp.
 	}
 }
 
-const unauthorizedText = "sublinear: Linear rejected the access token; it has expired or was revoked. " +
+const unauthorizedText = "byline: Linear rejected the access token; it has expired or was revoked. " +
 	"This call was not made. Tell the person to run `%s`; the next call picks up the new token."
 
 func (p *Proxy) forward(name string) mcp.ToolHandler {
@@ -375,7 +375,7 @@ func (p *Proxy) forward(name string) mcp.ToolHandler {
 			verdict, err = p.opts.Intercept(ctx, p, name, req.Params.Arguments)
 			if err != nil {
 				// The agent can act on this; a protocol error would hide it.
-				return failure("sublinear: could not vet this call, so it was not made: " + err.Error()), nil
+				return failure("byline: could not vet this call, so it was not made: " + err.Error()), nil
 			}
 		}
 		switch v := verdict.(type) {
@@ -384,7 +384,7 @@ func (p *Proxy) forward(name string) mcp.ToolHandler {
 		case Forward:
 			return p.send(ctx, name, v)
 		default:
-			return failure(fmt.Sprintf("sublinear: could not vet this call, so it was not made: verdict %T", verdict)), nil
+			return failure(fmt.Sprintf("byline: could not vet this call, so it was not made: verdict %T", verdict)), nil
 		}
 	}
 }
