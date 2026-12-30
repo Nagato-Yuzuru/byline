@@ -21,7 +21,7 @@ repo = "local"
 hooks = [
     { id = "golangci-lint-fmt", name = "golangci-lint fmt", entry = "golangci-lint fmt --diff", language = "system", types = ["go"] },
     { id = "golangci-lint", name = "golangci-lint", entry = "golangci-lint run ./...", language = "system", files = "(^\\.golangci\\.yml$|\\.go$)", pass_filenames = false },
-    { id = "jactionlint", name = "jactionlint", entry = "jactionlint", language = "system", files = "^\\.github/workflows/.*\\.ya?ml$" },
+    { id = "arbitre", name = "arbitre", entry = "arbitre", language = "system", files = "^\\.github/workflows/.*\\.ya?ml$" },
     { id = "goreleaser-check", name = "goreleaser check", entry = "goreleaser check", language = "system", files = "^\\.goreleaser\\.ya?ml$", pass_filenames = false },
     { id = "go-mod-tidy-check", name = "go mod tidy check", entry = "go mod tidy -diff", language = "system", files = "(^go\\.(mod|sum)$|\\.go$)", pass_filenames = false },
     { id = "go-test", name = "go test", entry = "go test -race -count=1 ./...", language = "system", files = "(^go\\.(mod|sum)$|\\.go$|^skills/|^plugins/|^\\.claude-plugin/|^\\.release-please-manifest\\.json$)", pass_filenames = false, stages = ["pre-push"] },
